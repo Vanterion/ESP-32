@@ -1,0 +1,67 @@
+name: Automatic ESP32 Firmware Build
+
+on:
+  push:
+    paths:
+      - "firmware/blink/**"
+      - ".github/workflows/build-esp32-auto.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ESP32 Arduino core
+        run: |
+          arduino-cli config init
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+
+      - name: Compile safe LED Blink firmware
+        run: |
+          arduino-cli compile \
+            --fqbn esp32:esp32:esp32 \
+            --build-path build \
+            firmware/blink
+
+      - name: Merge bootloader, partition table, and application
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check esptool==4.8.1
+
+          BOOTLOADER="$(find build -maxdepth 1 -type f -name '*.bootloader.bin' -print -quit)"
+          PARTITIONS="$(find build -maxdepth 1 -type f -name '*.partitions.bin' -print -quit)"
+          APP="$(find build -maxdepth 1 -type f -name '*.bin' ! -name '*.bootloader.bin' ! -name '*.partitions.bin' -print -quit)"
+          BOOT_APP0="$(find "$HOME/.arduino15/packages/esp32/hardware/esp32" -type f -name 'boot_app0.bin' -print -quit)"
+
+          test -n "$BOOTLOADER" || { echo "Bootloader binary not found"; exit 1; }
+          test -n "$PARTITIONS" || { echo "Partition table binary not found"; exit 1; }
+          test -n "$APP" || { echo "Application binary not found"; exit 1; }
+          test -n "$BOOT_APP0" || { echo "boot_app0.bin not found"; exit 1; }
+
+          mkdir -p release
+          python -m esptool --chip esp32 merge_bin \
+            -o release/vanterion-esp32-blink-merged.bin \
+            --flash_mode dio --flash_freq 40m --flash_size 4MB \
+            0x1000 "$BOOTLOADER" \
+            0x8000 "$PARTITIONS" \
+            0xe000 "$BOOT_APP0" \
+            0x10000 "$APP"
+
+      - name: Upload browser-flashable firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: vanterion-esp32-blink-webflash
+          path: release/vanterion-esp32-blink-merged.bin
+          if-no-files-found: error
+          retention-days: 7
