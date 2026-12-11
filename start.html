@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>VANTERION ESP FLASHER — เริ่มต้นใช้งาน</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#09090b;color:#f4f4f5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#29204b 0,transparent 48%),#09090b}
+main{width:min(760px,calc(100% - 32px));margin:auto;padding:42px 0 64px}
+.brand{font-size:11px;letter-spacing:.2em;color:#c4b5fd;font-weight:800}
+h1{font-size:clamp(30px,7vw,46px);letter-spacing:-.045em;margin:12px 0 8px}
+.lead{color:#a1a1aa;line-height:1.7;margin:0}
+.card{margin-top:22px;padding:20px;border:1px solid #2b2b32;border-radius:17px;background:#121216}
+.card h2{font-size:17px;margin:0 0 8px}
+.card p{font-size:14px;color:#a1a1aa;line-height:1.65;margin:0}
+.steps{display:grid;gap:12px;margin-top:18px}
+.step{display:flex;gap:13px;align-items:flex-start;padding:15px;border:1px solid #292930;border-radius:13px;background:#17171c}
+.number{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;background:#30234f;color:#ddd6fe;font-weight:800}
+.step h3{font-size:15px;margin:2px 0 5px}
+.step p{font-size:13px;color:#a1a1aa;line-height:1.6;margin:0}
+a.action{display:flex;justify-content:center;align-items:center;text-align:center;margin-top:12px;padding:13px 16px;border-radius:11px;background:#7c3aed;color:white;text-decoration:none;font-weight:700}
+a.secondary{background:#24232b;color:#e4e4e7;border:1px solid #393741}
+.notice{font-size:12px!important;color:#fbbf24!important;margin-top:14px!important}
+footer{font-size:12px;color:#71717a;margin-top:24px;line-height:1.7}
+@media(min-width:600px){.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions a{margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">VANTERION / HARDWARE TOOLS</div>
+  <h1>ESP FLASHER</h1>
+  <p class="lead">หน้าเริ่มต้นใช้งานแบบง่าย ๆ สำหรับเฟิร์มแวร์ตัวอย่าง ESP32 ทำตามทีละขั้นได้เลย</p>
+
+  <section class="card">
+    <h2>เริ่มต้นใน 3 ขั้นตอน</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="number">1</div>
+        <div><h3>Build เฟิร์มแวร์</h3><p>กดปุ่มด้านล่างเพื่อเปิด GitHub Actions จากนั้นเลือก Workflow สำหรับ Build แล้วกด Run workflow</p></div>
+      </div>
+      <div class="step">
+        <div class="number">2</div>
+        <div><h3>ดาวน์โหลดไฟล์</h3><p>เมื่อ Build สำเร็จ เปิดรายการ Run แล้วเลื่อนลงไปที่ Artifacts ดาวน์โหลด <b>vanterion-esp32-blink-webflash</b> และแตกไฟล์ ZIP</p></div>
+      </div>
+      <div class="step">
+        <div class="number">3</div>
+        <div><h3>แฟลชผ่าน USB</h3><p>เปิดหน้า USB Flasher เลือกไฟล์ <b>vanterion-esp32-blink-merged.bin</b> แล้วกด Connect and install</p></div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="action" href="https://github.com/Vanterion/ESP-32/actions/workflows/build-esp32-auto.yml">1 · เปิดระบบ Build</a>
+      <a class="action secondary" href="./web-flasher.html">3 · เปิด USB Flasher</a>
+    </div>
+    <p class="notice">หมายเหตุ: ตอนนี้รองรับเฉพาะเฟิร์มแวร์ตัวอย่าง LED Blink สำหรับ Generic ESP32 Dev Module เท่านั้น ยังไม่รองรับบอร์ด ESP32 ทุกรุ่นหรือการอัปโหลดไฟล์ .ino ของตัวเอง</p>
+  </section>
+
+  <section class="card">
+    <h2>ก่อนเชื่อมต่อบอร์ด</h2>
+    <p>ใช้คอมพิวเตอร์ที่มี Chrome หรือ Microsoft Edge เปิดเว็บผ่าน HTTPS และใช้สาย USB ที่ส่งข้อมูลได้ หากไม่พบพอร์ต ให้ตรวจสายและไดรเวอร์ USB-to-Serial ของบอร์ด</p>
+  </section>
+
+  <footer>VANTERION ESP FLASHER · Starter release<br>แฟลชเฉพาะไฟล์ที่ทราบแหล่งที่มาและตรงกับรุ่นบอร์ดของคุณ</footer>
+</main>
+</body>
+</html>
