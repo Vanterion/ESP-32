@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>VANTERION ESP FLASHER</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111522;--line:#252d40;--muted:#9aa6bd;--text:#f4f7ff;--accent:#9b8cff;--cyan:#70d9ed}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29234d 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:48px 0 64px}.brand{display:flex;align-items:center;gap:10px;color:#c7c0ff;font-size:12px;font-weight:800;letter-spacing:.18em}.mark{width:28px;height:28px;border:1px solid #8274e8;border-radius:9px;display:grid;place-items:center;color:white;font-size:14px}
+h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.055em;line-height:1.05;margin:28px 0 12px}.sub{color:var(--muted);max-width:620px;margin:0 0 30px}
+.panel{background:linear-gradient(145deg,#151a2a,#101421);border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0;box-shadow:0 18px 60px #0005}.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.eyebrow{font-size:11px;letter-spacing:.14em;color:#a9a0ff;font-weight:800;text-transform:uppercase}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#8792a8}.dot.ok{background:#5bd6a1;box-shadow:0 0 12px #5bd6a188}
+label{display:block;color:#dce2f2;font-size:13px;font-weight:650;margin:20px 0 8px}select{width:100%;background:#0b0f19;color:var(--text);border:1px solid #343d54;border-radius:12px;padding:14px;font:inherit;outline:none}select:focus{border-color:var(--accent)}
+button{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:750;cursor:pointer;background:#a99aff;color:#0b0b15}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#222a3c;color:#e9edff;border:1px solid #39445d}.hint{color:var(--muted);font-size:13px;margin:12px 0 0}.notice{border-left:3px solid var(--cyan);padding:12px 14px;background:#14202a;border-radius:0 10px 10px 0;color:#c6d9e3;font-size:13px;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:16px}.chip{border:1px solid var(--line);background:#0d1220;border-radius:12px;padding:12px}.chip b{display:block;font-size:14px}.chip span{font-size:11px;color:var(--muted)}
+footer{color:#66728a;text-align:center;font-size:12px;margin-top:42px}a{color:#bcb2ff}
+@media(max-width:560px){main{padding-top:30px}.panel{padding:18px}button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark">V</div> VANTERION <span style="color:#68738b">/ TOOLS</span></div>
+  <h1>ESP FLASHER<span style="color:#a99aff">.</span></h1>
+  <p class="sub">A clean browser-based workspace for identifying your ESP development board and preparing a compatible, approved firmware release.</p>
+
+  <section class="panel">
+    <div class="row"><div><div class="eyebrow">01 / Board family</div><h2 style="font-size:21px;margin:5px 0 0">Select your chip</h2></div><div class="status"><i class="dot"></i><span id="connection">Not connected</span></div></div>
+    <label for="family">Chip family</label>
+    <select id="family">
+      <option value="esp32">ESP32 — Original / PICO</option>
+      <option value="s">ESP32-S — S2 / S3 / S31</option>
+      <option value="c">ESP32-C — C2 / C3 / C5 / C6 / C61</option>
+      <option value="h">ESP32-H — H2 / H4 / H21</option>
+      <option value="p">ESP32-P — P4</option>
+      <option value="e">ESP32-E — E22</option>
+      <option value="8266">ESP8266 / ESP8285</option>
+    </select>
+    <label for="model">Exact chip model</label>
+    <select id="model"></select>
+    <div class="row" style="margin-top:20px">
+      <button id="connect">Connect USB device</button>
+      <button class="secondary" id="disconnect" disabled>Disconnect</button>
+    </div>
+    <p class="hint" id="deviceHint">Use a data-capable USB cable. USB serial access requires a supported desktop browser and HTTPS or localhost.</p>
+    <div class="notice">Firmware flashing is not enabled in this starter build. It will only be enabled for verified, safe firmware packages that explicitly match the selected chip.</div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">02 / Supported silicon</div>
+    <h2 style="font-size:21px;margin:5px 0 0">ESP family coverage</h2>
+    <div class="grid">
+      <div class="chip"><b>ESP32</b><span>Original / PICO variants</span></div>
+      <div class="chip"><b>ESP32-S</b><span>S2 · S3 · S31</span></div>
+      <div class="chip"><b>ESP32-C</b><span>C2 · C3 · C5 · C6 · C61</span></div>
+      <div class="chip"><b>ESP32-H</b><span>H2 · H4 · H21</span></div>
+      <div class="chip"><b>ESP32-P</b><span>P4</span></div>
+      <div class="chip"><b>ESP32-E</b><span>E22</span></div>
+      <div class="chip"><b>ESP8266</b><span>ESP8266 · ESP8285</span></div>
+    </div>
+    <p class="hint">Chip-family listing follows Espressif's published SoC catalogue. Actual board support depends on the firmware build and USB-to-serial hardware.</p>
+  </section>
+  <footer>VANTERION ESP FLASHER · Browser-based device setup</footer>
+</main>
+<script>
+const groups={
+ esp32:['ESP32','ESP32-PICO-D4','ESP32-PICO-V3','ESP32-PICO-V3-02'],
+ s:['ESP32-S2','ESP32-S3','ESP32-S31'],
+ c:['ESP32-C2','ESP32-C3','ESP32-C5','ESP32-C6','ESP32-C61'],
+ h:['ESP32-H2','ESP32-H4','ESP32-H21'],
+ p:['ESP32-P4'],e:['ESP32-E22'], '8266':['ESP8266','ESP8285']
+};
+const family=document.querySelector('#family'),model=document.querySelector('#model'),connect=document.querySelector('#connect'),disconnect=document.querySelector('#disconnect'),connection=document.querySelector('#connection'),dot=document.querySelector('.dot');
+function updateModels(){model.replaceChildren(...groups[family.value].map(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;return o}))}
+family.addEventListener('change',updateModels);updateModels();
+let port=null;
+connect.addEventListener('click',async()=>{
+ if(!('serial' in navigator)){document.querySelector('#deviceHint').textContent='Web Serial is not available in this browser. Try a current desktop version of Chrome or Edge over HTTPS.';return}
+ try{port=await navigator.serial.requestPort();await port.open({baudRate:115200});connection.textContent='USB serial connected';dot.classList.add('ok');connect.disabled=true;disconnect.disabled=false;document.querySelector('#deviceHint').textContent='Serial port opened. No firmware has been sent to the device.'}
+ catch(e){connection.textContent='Not connected';document.querySelector('#deviceHint').textContent=e.name==='NotFoundError'?'No device selected.':'Could not open the serial port: '+e.message}
+});
+disconnect.addEventListener('click',async()=>{try{if(port)await port.close()}catch{}port=null;connection.textContent='Not connected';dot.classList.remove('ok');connect.disabled=false;disconnect.disabled=true;document.querySelector('#deviceHint').textContent='Device disconnected.'});
+</script>
+</body>
+</html>
