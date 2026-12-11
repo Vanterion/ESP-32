@@ -1,3 +1,4 @@
+//CR-VANTERION
 #if defined(ESP8266) || defined(ESP8285)
   #include <ESP8266WiFi.h>
   extern "C" {
@@ -132,7 +133,7 @@ int mode = 0;
 BLEAdvertising* pAdvertising = nullptr;
 String mfg_str_cache;
 #endif
-
+//ตั้งคำได้ตรงนี้
 const char* const words_en[] = {
   "Free", "WiFi", "markrober", "hacker", "cyber",
   "attack", "Link", "lol", "Zone", "Hub",
@@ -142,7 +143,7 @@ const char* const words_en[] = {
 };
 const int word_count = 25;
 const char charset[] = "abcdefghijklmnopqrstuvwxyz0123456789";
-
+//ตั้งได้
 const char* const ble_prefix[] = {
   "cyber", "moon", "Galaxy", "Mi Band",
   "Smart Watch", "Speaker", "TV", "Car",
